@@ -6,7 +6,6 @@ import '../providers/transaksi_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/form_transaksi_sheet.dart';
 
-/// Halaman CRUD transaksi lengkap dengan ringkasan terfilter, pencarian, dan state UI.
 class TransaksiPage extends StatefulWidget {
   const TransaksiPage({super.key});
 
@@ -77,7 +76,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1040),
+            constraints: const BoxConstraints(maxWidth: 960),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -87,7 +86,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                     children: [
                       const Expanded(
                         child: Text(
-                          'Kelola Transaksi',
+                          'Transaksi',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
@@ -107,53 +106,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(AppRadii.control),
-                    ),
-                    child: Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      spacing: 12,
-                      runSpacing: 4,
-                      children: [
-                        Text(
-                          'Masuk: ${formatRupiah(prov.totalPemasukanTerfilter)}',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.income,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                        Text(
-                          '${daftar.length} catatan',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        Text(
-                          'Keluar: ${formatRupiah(prov.totalPengeluaranTerfilter)}',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.expense,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: TextField(
                     controller: _searchController,
                     onChanged: prov.setQuery,
@@ -226,7 +179,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                 const Icon(
                   Icons.warning_amber_rounded,
                   color: AppColors.expense,
-                  size: 40,
+                  size: 36,
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -253,28 +206,20 @@ class _TransaksiPageState extends State<TransaksiPage> {
           padding: const EdgeInsets.all(16),
           child: Container(
             width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 400),
             padding: const EdgeInsets.all(24),
             decoration: studioCardDecoration(),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: AppColors.brandSoft,
-                    borderRadius: BorderRadius.circular(AppRadii.card),
-                  ),
-                  child: const Icon(
-                    Icons.receipt_long_outlined,
-                    color: AppColors.brandPrimary,
-                    size: 24,
-                  ),
+                const Icon(
+                  Icons.receipt_long_outlined,
+                  color: AppColors.textSecondary,
+                  size: 36,
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Belum ada catatan transaksi',
+                  'Belum ada transaksi',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -284,7 +229,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Akun ini masih kosong. Catat pemasukan atau pengeluaran pertama',
+                  'Catat pemasukan atau pengeluaran pertama Anda',
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
@@ -310,7 +255,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
           padding: const EdgeInsets.all(16),
           child: Container(
             width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: 400),
             padding: const EdgeInsets.all(24),
             decoration: studioCardDecoration(),
             child: Column(
@@ -318,7 +263,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
               children: [
                 const Icon(
                   Icons.search_off_rounded,
-                  size: 40,
+                  size: 36,
                   color: AppColors.textSecondary,
                 ),
                 const SizedBox(height: 12),
@@ -333,7 +278,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Ubah kata kunci pencarian atau tampilkan semua jenis transaksi',
+                  'Ubah kata kunci pencarian atau reset filter jenis',
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
@@ -363,7 +308,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
       children: [
         Container(
           decoration: studioCardDecoration(),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Column(
             children: [
               for (var i = 0; i < daftar.length; i++) ...[
@@ -459,20 +404,6 @@ class _CrudRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: isIn ? AppColors.incomeSoft : AppColors.expenseSoft,
-              borderRadius: BorderRadius.circular(AppRadii.control),
-            ),
-            child: Icon(
-              isIn ? Icons.arrow_downward_rounded : Icons.arrow_upward_rounded,
-              color: isIn ? AppColors.income : AppColors.expense,
-              size: 18,
-            ),
-          ),
-          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -499,10 +430,9 @@ class _CrudRow extends StatelessWidget {
                 Text(
                   '${isIn ? '+' : '-'} ${formatRupiah(item.nominal)}',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: isIn ? AppColors.income : AppColors.expense,
-                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ],

@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_account.dart';
 import '../services/db_helper.dart';
 
-/// Provider autentikasi akun lokal berbasis SQLite users dan sesi SharedPreferences.
 class AuthProvider extends ChangeNotifier {
   static const String _prefEmailKey = 'sakuku_active_email';
 

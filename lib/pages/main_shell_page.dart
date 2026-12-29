@@ -9,7 +9,6 @@ import 'kurs_page.dart';
 import 'profile_creator_page.dart';
 import 'transaksi_page.dart';
 
-/// Kerangka navigasi responsif 3 tahap: BottomBar, NavigationRail kompak, dan Sidebar.
 class MainShellPage extends StatefulWidget {
   const MainShellPage({super.key});
 
@@ -181,43 +180,17 @@ class _SidebarHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return const Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _RailMark(),
-            SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'SakuKu',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                Text(
-                  'Keuangan Mahasiswa',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-        SizedBox(height: 16),
+        _RailMark(),
+        SizedBox(width: 10),
         Text(
-          'MENU UTAMA',
+          'SakuKu',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 16,
             fontWeight: FontWeight.w600,
-            color: AppColors.textSecondary,
+            color: AppColors.textPrimary,
           ),
         ),
       ],

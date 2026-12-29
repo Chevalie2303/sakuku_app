@@ -5,8 +5,7 @@ import 'package:sqflite/sqflite.dart';
 import '../models/transaksi.dart';
 import '../models/user_account.dart';
 
-/// Helper penyimpanan lokal SQLite v2 dengan isolasi data per user_email.
-/// Di platform Web atau test tanpa SQLite native, otomatis memakai penyimpanan memori.
+// Fallback to in-memory storage on Web and widget tests without native SQLite.
 class DbHelper {
   DbHelper._();
 
@@ -84,7 +83,6 @@ class DbHelper {
     return _db;
   }
 
-  /// Seed akun demo dan 3 transaksi contoh hanya bila akun demo belum ada.
   Future<void> seedInitialIfEmpty() async {
     final db = await _getDb();
     if (db == null) {
@@ -130,7 +128,7 @@ class DbHelper {
         'judul': 'Bayar Kos Desember',
         'nominal': 650000,
         'jenis': JenisTransaksi.pengeluaran.name,
-        'kategori': 'Tempat Tinggal',
+        'kategori': 'Kos',
         'tanggal': '02/12/2026',
       });
       await db.insert('transaksi', {
@@ -161,7 +159,7 @@ class DbHelper {
         judul: 'Bayar Kos Desember',
         nominal: 650000,
         jenis: JenisTransaksi.pengeluaran,
-        kategori: 'Tempat Tinggal',
+        kategori: 'Kos',
         tanggal: '02/12/2026',
       ),
       Transaksi(

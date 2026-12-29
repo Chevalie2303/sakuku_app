@@ -6,7 +6,6 @@ import '../models/transaksi.dart';
 import '../providers/transaksi_provider.dart';
 import '../theme/app_theme.dart';
 
-/// Menampilkan form tambah/ubah sebagai Bottom Sheet (<720px) atau Dialog (>=720px).
 Future<void> tampilkanFormTransaksi(
   BuildContext context, {
   Transaksi? editItem,
@@ -36,7 +35,6 @@ Future<void> tampilkanFormTransaksi(
   );
 }
 
-/// Form modal CRUD transaksi dengan pemilih jenis 2 segmen dan chip kategori kontras tinggi.
 class FormTransaksiSheet extends StatefulWidget {
   final Transaksi? editItem;
   final bool isDialog;
@@ -53,12 +51,12 @@ class FormTransaksiSheet extends StatefulWidget {
 
 class _FormTransaksiSheetState extends State<FormTransaksiSheet> {
   static const List<String> _presetCategories = [
-    'Makan & Minum',
+    'Makan',
     'Kuliah',
-    'Tempat Tinggal',
+    'Kos',
     'Transport',
     'Uang Saku',
-    'Honor',
+    'Lainnya',
   ];
 
   final _formKey = GlobalKey<FormState>();

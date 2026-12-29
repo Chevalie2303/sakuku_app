@@ -7,7 +7,6 @@ import '../providers/transaksi_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/form_transaksi_sheet.dart';
 
-/// Halaman beranda SakuKu: saldo aktif, rasio belanja nyata, ringkasan kas, dan aktivitas terbaru.
 class DashboardPage extends StatelessWidget {
   final ValueChanged<int> onNavigateTab;
 
@@ -37,21 +36,20 @@ class DashboardPage extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               const Text(
-                'Ringkasan Keuangan',
+                'Beranda',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                   letterSpacing: -0.3,
                 ),
-                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
         ),
         const SizedBox(width: 12),
         Tooltip(
-          message: 'Profil & Pembuat',
+          message: 'Profil',
           child: InkWell(
             onTap: () => onNavigateTab(3),
             borderRadius: BorderRadius.circular(AppRadii.control),
@@ -81,7 +79,6 @@ class DashboardPage extends StatelessWidget {
     final heroCard = _HeroBalanceCard(
       namaUser: namaUser,
       saldo: trx.saldo,
-      rasioBelanja: trx.rasioBelanja,
       onCatat: () => tampilkanFormTransaksi(context),
     );
 
@@ -105,11 +102,6 @@ class DashboardPage extends StatelessWidget {
       ],
     );
 
-    final quickJump = _QuickJumpRow(
-      onTransaksi: () => onNavigateTab(1),
-      onKurs: () => onNavigateTab(2),
-    );
-
     final recentCard = _RecentCard(
       items: terbaru,
       onLihatSemua: () => onNavigateTab(1),
@@ -121,7 +113,7 @@ class DashboardPage extends StatelessWidget {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1040),
+            constraints: const BoxConstraints(maxWidth: 960),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 if (constraints.maxWidth >= 900) {
@@ -140,10 +132,8 @@ class DashboardPage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   heroCard,
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: 12),
                                   cashflowStrip,
-                                  const SizedBox(height: 16),
-                                  quickJump,
                                 ],
                               ),
                             ),
@@ -165,8 +155,6 @@ class DashboardPage extends StatelessWidget {
                     const SizedBox(height: 12),
                     cashflowStrip,
                     const SizedBox(height: 12),
-                    quickJump,
-                    const SizedBox(height: 12),
                     recentCard,
                   ],
                 );
@@ -182,122 +170,65 @@ class DashboardPage extends StatelessWidget {
 class _HeroBalanceCard extends StatelessWidget {
   final String namaUser;
   final int saldo;
-  final double rasioBelanja;
   final VoidCallback onCatat;
 
   const _HeroBalanceCard({
     required this.namaUser,
     required this.saldo,
-    required this.rasioBelanja,
     required this.onCatat,
   });
 
   @override
   Widget build(BuildContext context) {
-    final pct = (rasioBelanja * 100).round();
-
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.brandDark,
         borderRadius: BorderRadius.circular(AppRadii.hero),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Saldo Aktif · $namaUser',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.heroMuted,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        formatRupiah(saldo),
-                        style: const TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: AppColors.brandDark,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                ),
-                onPressed: onCatat,
-                icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Catat'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.heroInset,
-              borderRadius: BorderRadius.circular(AppRadii.control),
-            ),
+          Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Rasio Belanja',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.heroMuted,
-                      ),
-                    ),
-                    Text(
-                      '$pct%',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                        fontFeatures: [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ],
+                Text(
+                  'Saldo · $namaUser',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.heroMuted,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.chip),
-                  child: LinearProgressIndicator(
-                    value: rasioBelanja,
-                    minHeight: 8,
-                    backgroundColor: AppColors.brandPrimary,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppColors.amberBorder,
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    formatRupiah(saldo),
+                    style: const TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
                     ),
                   ),
                 ),
               ],
             ),
+          ),
+          const SizedBox(width: 12),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: AppColors.brandDark,
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            onPressed: onCatat,
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: const Text('Catat'),
           ),
         ],
       ),
@@ -320,35 +251,21 @@ class _CashflowTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = isIncome ? AppColors.income : AppColors.expense;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: studioCardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(
-                isIncome
-                    ? Icons.arrow_downward_rounded
-                    : Icons.arrow_upward_rounded,
-                size: 16,
-                color: accent,
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textSecondary,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textSecondary,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -358,91 +275,11 @@ class _CashflowTile extends StatelessWidget {
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: accent,
-                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _QuickJumpRow extends StatelessWidget {
-  final VoidCallback onTransaksi;
-  final VoidCallback onKurs;
-
-  const _QuickJumpRow({required this.onTransaksi, required this.onKurs});
-
-  @override
-  Widget build(BuildContext context) {
-    Widget jumpCard({
-      required String label,
-      required IconData icon,
-      required Color iconColor,
-      required Color iconBg,
-      required VoidCallback onTap,
-    }) {
-      return Expanded(
-        child: Material(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadii.card),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(AppRadii.card),
-            child: Container(
-              height: 52,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: studioCardDecoration(),
-              child: Row(
-                children: [
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: iconBg,
-                      borderRadius: BorderRadius.circular(AppRadii.control),
-                    ),
-                    child: Icon(icon, size: 16, color: iconColor),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Row(
-      children: [
-        jumpCard(
-          label: 'Kelola Catatan',
-          icon: Icons.receipt_long_outlined,
-          iconColor: AppColors.brandPrimary,
-          iconBg: AppColors.brandSoft,
-          onTap: onTransaksi,
-        ),
-        const SizedBox(width: 12),
-        jumpCard(
-          label: 'Cek Kurs USD',
-          icon: Icons.public_outlined,
-          iconColor: AppColors.amberAccent,
-          iconBg: AppColors.amberSoft,
-          onTap: onKurs,
-        ),
-      ],
     );
   }
 }
@@ -472,7 +309,7 @@ class _RecentCard extends StatelessWidget {
                 child: Text(
                   'Aktivitas Terbaru',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
@@ -491,7 +328,6 @@ class _RecentCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w500,
                 color: AppColors.textSecondary,
               ),
             ),
@@ -526,20 +362,6 @@ class _RecentRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: isIn ? AppColors.incomeSoft : AppColors.expenseSoft,
-              borderRadius: BorderRadius.circular(AppRadii.control),
-            ),
-            child: Icon(
-              isIn ? Icons.arrow_downward_rounded : Icons.arrow_upward_rounded,
-              size: 16,
-              color: isIn ? AppColors.income : AppColors.expense,
-            ),
-          ),
-          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -565,14 +387,13 @@ class _RecentRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 12),
           Text(
             '${isIn ? '+' : '-'} ${formatRupiah(item.nominal)}',
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: isIn ? AppColors.income : AppColors.expense,
-              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ],

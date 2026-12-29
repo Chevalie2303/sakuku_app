@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Palet warna resmi SakuKu (Cobalt Studio Grid) selaras dengan token FigCraft.
 abstract final class AppColors {
   static const canvas = Color(0xFFF4F6FA);
   static const surface = Color(0xFFFFFFFF);
@@ -29,7 +28,6 @@ abstract final class AppColors {
   static const barTrack = Color(0xFFDBEAFE);
 }
 
-/// Sistem radius 4 tingkat sesuai grid Cobalt Studio (6/8/12/16 px).
 abstract final class AppRadii {
   static const double hero = 16;
   static const double card = 12;
@@ -37,7 +35,6 @@ abstract final class AppRadii {
   static const double chip = 6;
 }
 
-/// Skala jarak berbasis kelipatan 4 px.
 abstract final class AppSpacing {
   static const double xs = 4;
   static const double sm = 8;
@@ -47,7 +44,6 @@ abstract final class AppSpacing {
   static const double xxl = 24;
 }
 
-/// Format angka bulat ke Rupiah bertitik ribuan, contoh: 730000 -> Rp 730.000.
 String formatRupiah(int nominal) {
   final isNeg = nominal < 0;
   final s = nominal.abs().toString();
@@ -60,7 +56,6 @@ String formatRupiah(int nominal) {
   return '${isNeg ? '-' : ''}Rp $buf';
 }
 
-/// Format angka desimal kurs ke pemisah ribuan titik dan koma desimal.
 String formatRate(double value, {int decimals = 2}) {
   final neg = value < 0;
   final fixed = value.abs().toStringAsFixed(decimals);
@@ -76,7 +71,6 @@ String formatRate(double value, {int decimals = 2}) {
   return '${neg ? '-' : ''}$buf$decPart';
 }
 
-/// Ambil maksimal 2 huruf inisial nama pengguna untuk avatar monogram.
 String initialsFromName(String? name) {
   final parts = (name ?? '')
       .trim()
@@ -91,7 +85,6 @@ String initialsFromName(String? name) {
   return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
 }
 
-/// Dekorasi kartu datar Cobalt Studio dengan border 1 px tanpa bayangan tebal.
 BoxDecoration studioCardDecoration({
   Color color = AppColors.surface,
   Color borderColor = AppColors.borderSubtle,
@@ -104,7 +97,6 @@ BoxDecoration studioCardDecoration({
   );
 }
 
-/// Bangun ThemeData Material 3 SakuKu selaras dengan SakuKu Tokens di FigCraft.
 ThemeData buildSakuKuTheme() {
   const colorScheme = ColorScheme.light(
     primary: AppColors.brandPrimary,

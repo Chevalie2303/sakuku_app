@@ -1,4 +1,3 @@
-/// Model akun pengguna lokal pada tabel SQLite users.
 class UserAccount {
   final int? id;
   final String nama;

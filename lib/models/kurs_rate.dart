@@ -1,4 +1,3 @@
-/// Model respons kurs mata uang dari API publik Frankfurter.
 class KursResponse {
   final String base;
   final String date;

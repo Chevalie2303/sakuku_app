@@ -5,7 +5,6 @@ import '../providers/auth_provider.dart';
 import '../providers/transaksi_provider.dart';
 import '../theme/app_theme.dart';
 
-/// Halaman pendaftaran akun baru yang selalu dimulai dari saldo Rp 0.
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
 
@@ -71,14 +70,6 @@ class _RegisterPageState extends State<RegisterPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    'Akun baru selalu dimulai dari saldo Rp 0 dengan data terpisah',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: studioCardDecoration(),

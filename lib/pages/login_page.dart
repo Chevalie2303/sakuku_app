@@ -7,7 +7,6 @@ import '../services/db_helper.dart';
 import '../theme/app_theme.dart';
 import 'register_page.dart';
 
-/// Halaman masuk SakuKu dengan tata letak atas rapi (mobile) dan split 2 kolom (desktop).
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -67,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         const _BrandLockup(),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         const Text(
           'Masuk ke SakuKu',
           style: TextStyle(
@@ -77,12 +76,7 @@ class _LoginPageState extends State<LoginPage> {
             letterSpacing: -0.3,
           ),
         ),
-        const SizedBox(height: 4),
-        const Text(
-          'Catat arus kas harian dan pantau saldo tiap akun secara terpisah',
-          style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: studioCardDecoration(),
@@ -161,51 +155,11 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: studioCardDecoration(
-            color: AppColors.amberSoft,
-            borderColor: AppColors.amberBorder,
-          ),
-          child: Row(
-            children: [
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Akun Demo UAS',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.amberText,
-                      ),
-                    ),
-                    SizedBox(height: 2),
-                    Text(
-                      'iqbal@uniku.ac.id · password123',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.amberText,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.amberAccent,
-                  backgroundColor: AppColors.surface,
-                  side: const BorderSide(color: AppColors.amberBorder),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                ),
-                onPressed: _fillDemo,
-                child: const Text('Isi Demo'),
-              ),
-            ],
+        const SizedBox(height: 8),
+        Center(
+          child: TextButton(
+            onPressed: _fillDemo,
+            child: const Text('Gunakan akun demo'),
           ),
         ),
       ],
@@ -228,23 +182,14 @@ class _LoginPageState extends State<LoginPage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           _InverseBrandMark(),
-                          SizedBox(height: 24),
+                          SizedBox(height: 20),
                           Text(
-                            'Kelola uang saku kuliah dalam satu ruang kerja rapi',
+                            'Catatan pemasukan, pengeluaran, dan kurs harian.',
                             style: TextStyle(
-                              fontSize: 28,
+                              fontSize: 24,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
-                              height: 1.2,
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          Text(
-                            'Setiap akun menyimpan transaksi sendiri di SQLite lokal dengan kurs USD langsung dari api.frankfurter.dev.',
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: AppColors.heroMuted,
-                              height: 1.5,
+                              height: 1.3,
                             ),
                           ),
                         ],
@@ -258,7 +203,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.all(32),
                         child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 420),
+                          constraints: const BoxConstraints(maxWidth: 400),
                           child: formColumn,
                         ),
                       ),
@@ -271,9 +216,9 @@ class _LoginPageState extends State<LoginPage> {
             return Align(
               alignment: Alignment.topCenter,
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
+                  constraints: const BoxConstraints(maxWidth: 400),
                   child: formColumn,
                 ),
               ),
@@ -293,8 +238,8 @@ class _BrandLockup extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 40,
-          height: 40,
+          width: 36,
+          height: 36,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.brandDark,
@@ -303,32 +248,20 @@ class _BrandLockup extends StatelessWidget {
           child: const Text(
             'SK',
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
           ),
         ),
-        const SizedBox(width: 12),
-        const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'SakuKu',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            Text(
-              'Keuangan Mahasiswa',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
+        const SizedBox(width: 10),
+        const Text(
+          'SakuKu',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+          ),
         ),
       ],
     );
@@ -343,8 +276,8 @@ class _InverseBrandMark extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 44,
-          height: 44,
+          width: 40,
+          height: 40,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.brandPrimary,
@@ -353,7 +286,7 @@ class _InverseBrandMark extends StatelessWidget {
           child: const Text(
             'SK',
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 15,
               fontWeight: FontWeight.w700,
               color: Colors.white,
             ),

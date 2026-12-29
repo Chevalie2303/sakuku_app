@@ -3,10 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../models/transaksi.dart';
 import '../services/db_helper.dart';
 
-/// Filter tampilan jenis arus kas pada halaman Transaksi.
 enum FilterTransaksi { semua, pemasukan, pengeluaran }
 
-/// Provider transaksi yang selalu disinkronkan dan diisolasi ke userEmail aktif.
 class TransaksiProvider extends ChangeNotifier {
   String? _activeUserEmail;
   List<Transaksi> _items = [];
@@ -48,7 +46,6 @@ class TransaksiProvider extends ChangeNotifier {
 
   int get saldo => totalPemasukan - totalPengeluaran;
 
-  /// Rasio pengeluaran terhadap pemasukan dalam rentang 0.0 sampai 1.0.
   double get rasioBelanja {
     if (totalPemasukan <= 0) {
       return totalPengeluaran > 0 ? 1.0 : 0.0;

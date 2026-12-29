@@ -4,7 +4,6 @@ import 'package:http/http.dart' as http;
 
 import '../models/kurs_rate.dart';
 
-/// Layanan REST API publik Frankfurter untuk mengambil kurs USD terbaru.
 class KursService {
   static const String endpoint =
       'https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR,EUR,SGD,JPY,MYR';

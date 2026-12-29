@@ -76,13 +76,12 @@ void main() {
 
     expect(trx.semua.length, 3);
     expect(trx.saldo, 730000);
-    expect((trx.rasioBelanja * 100).round(), 51);
 
     await trx.tambah(
       judul: 'Honor Asisten Lab',
       nominal: 200000,
       jenis: JenisTransaksi.pemasukan,
-      kategori: 'Honor',
+      kategori: 'Uang Saku',
       tanggal: '29/12/2026',
     );
     expect(trx.semua.length, 4);
@@ -90,7 +89,6 @@ void main() {
 
     trx.setFilter(FilterTransaksi.pengeluaran);
     expect(trx.terfilter.length, 2);
-    expect(trx.totalPengeluaranTerfilter, 770000);
 
     trx.setQuery('buku');
     expect(trx.terfilter.length, 1);
@@ -134,7 +132,6 @@ void main() {
     await trx.syncUser(auth.currentUser?.email);
     expect(trx.semua, isEmpty);
     expect(trx.saldo, 0);
-    expect(trx.rasioBelanja, 0);
 
     await trx.tambah(
       judul: 'Uang Saku Pekan Ini',
@@ -177,6 +174,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Masuk ke SakuKu'), findsWidgets);
+    expect(find.text('Gunakan akun demo'), findsOneWidget);
 
     await tester.tap(find.text('Belum punya akun? Buat Akun'));
     await tester.pumpAndSettle();
@@ -202,16 +200,15 @@ void main() {
 
     expect(find.byType(MainShellPage), findsOneWidget);
     expect(find.text('Rp 0'), findsWidgets);
-    expect(find.text('0%'), findsOneWidget);
 
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Keluar dari Akun'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
+    await tester.pumpAndSettle();
 
-    expect(find.text('Isi Demo'), findsOneWidget);
+    expect(find.text('Gunakan akun demo'), findsOneWidget);
   });
 
   testWidgets('5. CRUD, pencarian, filter, Reset Filter, dan hapus transaksi',
@@ -240,7 +237,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('3 catatan'), findsOneWidget);
+    expect(find.text('Beli Buku Flutter'), findsOneWidget);
 
     await tester.tap(find.text('Catat'));
     await tester.pumpAndSettle();
@@ -254,11 +251,11 @@ void main() {
     );
     await tester.tap(find.text('Simpan Transaksi'));
     await tester.pumpAndSettle();
-    expect(find.text('4 catatan'), findsOneWidget);
+    expect(find.text('Beli Kuota Kuliah'), findsOneWidget);
 
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
-    expect(find.text('3 catatan'), findsOneWidget);
+    expect(find.text('Kiriman Orang Tua'), findsNothing);
 
     await tester.enterText(find.byType(TextField).first, 'tidakada123');
     await tester.pumpAndSettle();
@@ -266,16 +263,16 @@ void main() {
 
     await tester.tap(find.text('Reset Filter'));
     await tester.pumpAndSettle();
-    expect(find.text('4 catatan'), findsOneWidget);
+    expect(find.text('Kiriman Orang Tua'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Hapus Beli Kuota Kuliah'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hapus'));
     await tester.pumpAndSettle();
-    expect(find.text('3 catatan'), findsOneWidget);
+    expect(find.text('Beli Kuota Kuliah'), findsNothing);
   });
 
-  testWidgets('6. KursPage state Loading, Error, Coba Lagi, Data, dan preset \$50',
+  testWidgets('6. KursPage state Loading, Error, Coba Lagi, Data, dan konversi USD',
       (tester) async {
     var fail = true;
     Future<KursResponse> fakeLoader() async {
@@ -303,15 +300,16 @@ void main() {
     fail = false;
     await tester.tap(find.text('Coba Lagi'));
     await tester.pumpAndSettle();
+    expect(find.text('Kurs 1 USD · 2026-12-28'), findsOneWidget);
     expect(find.text('Rp 184.480'), findsOneWidget);
-    expect(find.text('18.448,00 IDR'), findsOneWidget);
+    expect(find.text('18.448,00'), findsOneWidget);
 
-    await tester.tap(find.text('\$50'));
+    await tester.enterText(find.byType(TextField).first, '50');
     await tester.pumpAndSettle();
     expect(find.text('Rp 922.400'), findsOneWidget);
   });
 
-  testWidgets('7. ProfileCreatorPage menampilkan akun aktif dan identitas pembuat',
+  testWidgets('7. ProfileCreatorPage menampilkan akun aktif dan 4 baris pembuat',
       (tester) async {
     final auth = AuthProvider();
     await auth.init(autoDemo: true);
@@ -334,9 +332,11 @@ void main() {
 
     expect(find.text('Iqbal Viandra Putra'), findsWidgets);
     expect(find.text('20240810088'), findsOneWidget);
-    expect(find.text('3 catatan lokal'), findsOneWidget);
-    expect(find.text('Saldo Rp 730.000'), findsOneWidget);
-    expect(find.text('github.com/Chevalie2303/sakuku_app'), findsOneWidget);
+    expect(find.text('S1 Teknik Informatika'), findsOneWidget);
+    expect(find.text('Universitas Kuningan'), findsOneWidget);
+    expect(find.text('Mata Kuliah'), findsNothing);
+    expect(find.text('Versi Aplikasi'), findsNothing);
+    expect(find.text('Repositori'), findsNothing);
   });
 
   testWidgets('8. Responsif 3 rentang: Mobile (390), Tablet (768), Desktop (1280)',

@@ -1,4 +1,3 @@
-/// Jenis arus kas transaksi mahasiswa.
 enum JenisTransaksi {
   pemasukan('Pemasukan'),
   pengeluaran('Pengeluaran');
@@ -7,7 +6,6 @@ enum JenisTransaksi {
   const JenisTransaksi(this.label);
 }
 
-/// Model transaksi keuangan yang terisolasi berdasarkan userEmail.
 class Transaksi {
   final int? id;
   final String userEmail;

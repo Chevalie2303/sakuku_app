@@ -4,7 +4,6 @@ import '../models/kurs_rate.dart';
 import '../services/kurs_service.dart';
 import '../theme/app_theme.dart';
 
-/// Halaman Info Kurs USD live dari api.frankfurter.dev dengan preset nominal.
 class KursPage extends StatefulWidget {
   final Future<KursResponse> Function()? loader;
 
@@ -15,7 +14,6 @@ class KursPage extends StatefulWidget {
 }
 
 class _KursPageState extends State<KursPage> {
-  static const List<int> _presets = [1, 10, 50, 100];
   static const Map<String, String> _currencyNames = {
     'IDR': 'Rupiah Indonesia',
     'EUR': 'Euro',
@@ -50,15 +48,6 @@ class _KursPageState extends State<KursPage> {
     });
   }
 
-  void _selectPreset(int value) {
-    setState(() {
-      _usdAmount = value.toDouble();
-      _usdController.text = value.toString();
-      _usdController.selection =
-          TextSelection.collapsed(offset: _usdController.text.length);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,7 +55,7 @@ class _KursPageState extends State<KursPage> {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1040),
+            constraints: const BoxConstraints(maxWidth: 960),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -76,14 +65,13 @@ class _KursPageState extends State<KursPage> {
                     children: [
                       const Expanded(
                         child: Text(
-                          'Info Kurs Mata Uang',
+                          'Kurs',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                             letterSpacing: -0.3,
                           ),
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       IconButton(
@@ -137,9 +125,9 @@ class _KursPageState extends State<KursPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             const Text(
-                              'Konverter USD ke Rupiah',
+                              'Konversi USD ke Rupiah',
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.textPrimary,
                               ),
@@ -154,7 +142,6 @@ class _KursPageState extends State<KursPage> {
                               decoration: const InputDecoration(
                                 labelText: 'Nominal USD',
                                 prefixText: '\$ ',
-                                prefixIcon: Icon(Icons.public_outlined),
                               ),
                               onChanged: (v) {
                                 setState(() {
@@ -163,41 +150,6 @@ class _KursPageState extends State<KursPage> {
                                           0;
                                 });
                               },
-                            ),
-                            const SizedBox(height: 12),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: _presets.map((val) {
-                                final selected = _usdAmount == val.toDouble();
-                                return ChoiceChip(
-                                  label: Text('\$$val'),
-                                  selected: selected,
-                                  selectedColor: AppColors.brandPrimary,
-                                  backgroundColor: AppColors.surfaceSubtle,
-                                  checkmarkColor: Colors.white,
-                                  side: BorderSide(
-                                    color: selected
-                                        ? AppColors.brandPrimary
-                                        : AppColors.borderSubtle,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadii.chip,
-                                    ),
-                                  ),
-                                  labelStyle: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: selected
-                                        ? FontWeight.w600
-                                        : FontWeight.w500,
-                                    color: selected
-                                        ? Colors.white
-                                        : AppColors.textPrimary,
-                                  ),
-                                  onSelected: (_) => _selectPreset(val),
-                                );
-                              }).toList(),
                             ),
                             const SizedBox(height: 12),
                             Container(
@@ -210,9 +162,9 @@ class _KursPageState extends State<KursPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    'Estimasi Nilai Tukar (Update ${data.date})',
-                                    style: const TextStyle(
+                                  const Text(
+                                    'Hasil Konversi',
+                                    style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.brandDark,
@@ -225,20 +177,9 @@ class _KursPageState extends State<KursPage> {
                                       fontSize: 22,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.brandDark,
-                                      fontFeatures: [
-                                        FontFeature.tabularFigures(),
-                                      ],
                                     ),
                                   ),
                                 ],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              'Sumber: api.frankfurter.dev',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
@@ -251,10 +192,10 @@ class _KursPageState extends State<KursPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Text(
-                              'Nilai Tukar terhadap 1 USD',
-                              style: TextStyle(
-                                fontSize: 16,
+                            Text(
+                              'Kurs 1 USD · ${data.date}',
+                              style: const TextStyle(
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.textPrimary,
                               ),
@@ -266,7 +207,6 @@ class _KursPageState extends State<KursPage> {
                                 name: _currencyNames[orderedKeys[i]] ??
                                     orderedKeys[i],
                                 rate: data.rates[orderedKeys[i]] ?? 0,
-                                date: data.date,
                               ),
                               if (i < orderedKeys.length - 1) const Divider(),
                             ],
@@ -315,13 +255,11 @@ class _RateRow extends StatelessWidget {
   final String code;
   final String name;
   final double rate;
-  final String date;
 
   const _RateRow({
     required this.code,
     required this.name,
     required this.rate,
-    required this.date,
   });
 
   @override
@@ -330,55 +268,34 @@ class _RateRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Container(
+          SizedBox(
             width: 44,
-            height: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.brandSoft,
-              borderRadius: BorderRadius.circular(AppRadii.chip),
-            ),
             child: Text(
               code,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: AppColors.brandDark,
               ),
             ),
           ),
-          const SizedBox(width: 10),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textPrimary,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  'Base USD · $date',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
+            child: Text(
+              name,
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textPrimary,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           const SizedBox(width: 8),
           Text(
-            '${formatRate(rate)} $code',
+            formatRate(rate),
             style: const TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
-              fontFeatures: [FontFeature.tabularFigures()],
             ),
           ),
         ],
@@ -397,7 +314,7 @@ class _LoadingKursCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Container(
           width: double.infinity,
-          constraints: const BoxConstraints(maxWidth: 420),
+          constraints: const BoxConstraints(maxWidth: 400),
           padding: const EdgeInsets.all(24),
           decoration: studioCardDecoration(),
           child: const Column(
@@ -412,12 +329,6 @@ class _LoadingKursCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 6),
-              Text(
-                'Menghubungkan ke layanan publik api.frankfurter.dev',
-                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -441,24 +352,16 @@ class _ErrorKursCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Container(
           width: double.infinity,
-          constraints: const BoxConstraints(maxWidth: 420),
+          constraints: const BoxConstraints(maxWidth: 400),
           padding: const EdgeInsets.all(24),
           decoration: studioCardDecoration(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  color: AppColors.expenseSoft,
-                  borderRadius: BorderRadius.circular(AppRadii.card),
-                ),
-                child: const Icon(
-                  Icons.warning_amber_rounded,
-                  color: AppColors.expense,
-                  size: 26,
-                ),
+              const Icon(
+                Icons.warning_amber_rounded,
+                color: AppColors.expense,
+                size: 36,
               ),
               const SizedBox(height: 12),
               const Text(
@@ -472,7 +375,7 @@ class _ErrorKursCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Periksa koneksi internet Anda lalu tekan tombol Coba Lagi.\n($message)',
+                'Periksa koneksi internet Anda lalu coba lagi.\n($message)',
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
@@ -504,7 +407,7 @@ class _EmptyKursCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Container(
           width: double.infinity,
-          constraints: const BoxConstraints(maxWidth: 420),
+          constraints: const BoxConstraints(maxWidth: 400),
           padding: const EdgeInsets.all(24),
           decoration: studioCardDecoration(),
           child: Column(
@@ -512,7 +415,7 @@ class _EmptyKursCard extends StatelessWidget {
             children: [
               const Icon(
                 Icons.public_off_rounded,
-                size: 40,
+                size: 36,
                 color: AppColors.textSecondary,
               ),
               const SizedBox(height: 12),
